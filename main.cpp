@@ -1,14 +1,14 @@
 #include <iostream>
 using namespace std;
 
-int fib(int n) {
-	if (n == 1) {
-		return 0;
+void fib(int n) {
+	int n1 = 0, n2 = 1;
+	for (int i = 0; i < n; i++){
+		cout << n1 << endl;
+		int p = n2;
+		n2 += n1;
+		n1 = p;
 	}
-	if (n == 2) {
-		return 1;
-	}
-	return fib(n-1) + fib(n-2);
 }
 
 int main() {
@@ -16,6 +16,6 @@ int main() {
 	int n;
 	cout << "n = ";
 	cin >> n;
-	cout << fib(n) << endl;
+	fib(n);
 	return 0;
 }
